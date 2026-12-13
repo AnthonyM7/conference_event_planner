@@ -38,10 +38,25 @@ export const avSlice = createSlice({
 
   reducers: {
     incrementAvQuantity: (state, action) => {
-      
+      //state[index].quantity++
+      //you get the index because you're dealing with an array of objects
+
+      //const { payload: index } = action; if I had this then action.payload.index 
+      //would not be there  
+
+      const item = state[action.payload];
+
+      if (item) {
+        item.quantity++
+      }
+
     },
     decrementAvQuantity: (state, action) => {
-     
+        const item = state[action.payload];
+
+        if (item) {
+          item.quantity--
+        }
     },
   },
 });
