@@ -54,7 +54,7 @@ export const avSlice = createSlice({
     decrementAvQuantity: (state, action) => {
         const item = state[action.payload];
 
-        if (item) {
+        if (item && item.quantity > 0) {
           item.quantity--
         }
     },
